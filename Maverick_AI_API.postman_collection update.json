@@ -1,0 +1,1063 @@
+{
+    "info": {
+        "_postman_id": "maverick-ai-api",
+        "name": "Maverick AI API",
+        "description": "# Maverick AI API Collection\n\nThis collection contains all endpoints for the Maverick AI application, grouped by **Frontend (User)** and **Admin** functionality.\n\n## Prerequisites\n\n### Authentication\nMost endpoints require an **Authorization** header with a **Bearer Token**.\n\n#### For Frontend (User) Endpoints:\n1.  Call `POST /api/login` with `email` and `password`.\n2.  Copy the `token` from the response.\n3.  Set the `user_token` variable in the `Frontend` folder or globally.\n\n#### For Admin Endpoints:\n1.  Call `POST /api/admin/auth/login` with admin credentials.\n2.  Copy the `token` from the response.\n3.  Set the `admin_token` variable in the `Admin` folder or globally.\n\n### Base URL\n- **Development**: `http://localhost:8000`\n- **Production**: `https://api.mymaverick.ai`\n\nSet the `base_url` variable to your desired environment.\n\n#### Device Token\nFor endpoints requiring `single.session` middleware, you need to set the `device_token` variable in the collection variables.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Frontend (User)",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Login",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"user@example.com\",\n    \"password\": \"password\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "login"
+                                    ]
+                                },
+                                "description": "Authenticate user.\n\n**Payload:**\n- `email` (required): User's email.\n- `password` (required): User's password.\n- `provider` (optional): 'GOOGLE' or 'FACEBOOK'.\n- `authToken` (required if provider is set): OAuth token."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Register",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"John Doe\",\n    \"email\": \"john@example.com\",\n    \"password\": \"password\",\n    \"password_confirmation\": \"password\",\n    \"phone\": \"0123456789\",\n    \"job_title\": \"Developer\",\n    \"industry\": \"Tech\",\n    \"company\": \"Acme Inc\",\n    \"address\": \"123 Main St\",\n    \"experience\": 5\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/register",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "register"
+                                    ]
+                                },
+                                "description": "Register a new user.\n\n**Payload:**\n- `name` (required)\n- `email` (required)\n- `password` (required)\n- `password_confirmation` (required)\n- `phone` (required)\n- `job_title` (required)\n- `industry` (required)\n- `company` (required)\n- `address` (required)\n- `experience` (required, int)"
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Logout",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/logout",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "logout"
+                                    ]
+                                },
+                                "description": "Log out the current user and invalidate the token."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Forgot Password",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"email\": \"user@example.com\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/password/forgot",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "password",
+                                        "forgot"
+                                    ]
+                                },
+                                "description": "Send a password reset code to the user's email.\n\n**Payload:**\n- `email` (required)"
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Check Reset Code",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"code\": \"123456\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/password/code/check",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "password",
+                                        "code",
+                                        "check"
+                                    ]
+                                },
+                                "description": "Verify if the reset code is valid.\n\n**Payload:**\n- `code` (required)"
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Reset Password",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"code\": \"123456\",\n    \"password\": \"newpassword\",\n    \"password_confirmation\": \"newpassword\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/password/reset",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "password",
+                                        "reset"
+                                    ]
+                                },
+                                "description": "Reset the user's password using the verified code.\n\n**Payload:**\n- `code` (required)\n- `password` (required)\n- `password_confirmation` (required)"
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "Accounts",
+                    "item": [
+                        {
+                            "name": "Get Credits",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/accounts/credits",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "accounts",
+                                        "credits"
+                                    ]
+                                },
+                                "description": "Get the current credit balance of the authenticated user."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update Profile",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"name\": \"Updated Name\",\n    \"location\": \"New York\",\n    \"phone\": \"0987654321\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/accounts/update_profile",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "accounts",
+                                        "update_profile"
+                                    ]
+                                },
+                                "description": "Update user profile details.\n\n**Payload:**\n- `name`, `location`, `phone`, `gender`, `occupation`, `industry`, `company`, `job_title`, `education`, `experience`, `age`."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Topup Products",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/accounts/topup/products",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "accounts",
+                                        "topup",
+                                        "products"
+                                    ]
+                                },
+                                "description": "List available credit packages to purchase."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Topup History",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/accounts/topup/history",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "accounts",
+                                        "topup",
+                                        "history"
+                                    ]
+                                },
+                                "description": "Get history of cash transactions (top-ups)."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Usage History",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/accounts/usage/history",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "accounts",
+                                        "usage",
+                                        "history"
+                                    ]
+                                },
+                                "description": "Get history of credit usage (chat deductions)."
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Chat",
+                    "item": [
+                        {
+                            "name": "Send Message / Reply",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"message\": \"Hello AI\",\n    \"session_key\": \"optional-session-key\",\n    \"think_longer\": false\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/chat/reply",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "chat",
+                                        "reply"
+                                    ]
+                                },
+                                "description": "Send a message to the AI.\n\n**Payload:**\n- `message` (required): The user's query.\n- `session_key` (optional): ID of existing chat. If null, creates new.\n- `think_longer` (optional bool): Use reasoning model / code interpreter."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Chat History (Sessions)",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/chat/chat_history",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "chat",
+                                        "chat_history"
+                                    ]
+                                },
+                                "description": "Get list of previous chat sessions grouped by date."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Get Chat Thread",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"session_key\": \"12345\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/chat/thread",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "chat",
+                                        "thread"
+                                    ]
+                                },
+                                "description": "Get full message history for a specific session.\n\n**Payload:**\n- `session_key` (required)."
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Payments",
+                    "item": [
+                        {
+                            "name": "PayPal Create Order",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/payments/paypal/create-order/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "payments",
+                                        "paypal",
+                                        "create-order",
+                                        "1"
+                                    ]
+                                },
+                                "description": "Initialize a PayPal order for a product.\n\n**Path Param:**\n- `id`: Product ID."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "PayPal Capture",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"token\": \"ORDER-ID\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/payments/paypal/capture",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "payments",
+                                        "paypal",
+                                        "capture"
+                                    ]
+                                },
+                                "description": "Capture the PayPal order after user approval.\n\n**Payload:**\n- `token` (required): The PayPal Order ID."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Paystack Create Order",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "X-Device-Token",
+                                        "value": "{{device_token}}",
+                                        "type": "text",
+                                        "description": "Required for single.session middleware"
+                                    }
+                                ],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"id\": 1,\n    \"callback_url\": \"https://app.com/callback\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/payments/paystack/create-order",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "payments",
+                                        "paystack",
+                                        "create-order"
+                                    ]
+                                },
+                                "description": "Initialize a Paystack transaction.\n\n**Payload:**\n- `id` (required): Product ID.\n- `callback_url` (optional)."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Paystack Verify",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{user_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/payments/paystack/verify/REFERENCE",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "payments",
+                                        "paystack",
+                                        "verify",
+                                        "REFERENCE"
+                                    ]
+                                },
+                                "description": "Verify Paystack transaction status.\n\n**Path Param:**\n- `reference`: Transaction reference."
+                            },
+                            "response": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Admin",
+            "item": [
+                {
+                    "name": "Auth",
+                    "item": [
+                        {
+                            "name": "Login",
+                            "request": {
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"username\": \"admin\",\n    \"password\": \"password\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/auth/login",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "auth",
+                                        "login"
+                                    ]
+                                },
+                                "description": "Admin login.\n\n**Payload:**\n- `username` (required)\n- `password` (required)"
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Users",
+                    "item": [
+                        {
+                            "name": "List Users",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/users?per_page=25",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "users"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "per_page",
+                                            "value": "25"
+                                        }
+                                    ]
+                                },
+                                "description": "List all registered users paginated."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Create Admin User",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"username\": \"newadmin\",\n    \"email\": \"admin@test.com\",\n    \"name\": \"Admin Name\",\n    \"status\": \"active\",\n    \"password\": \"pass\",\n    \"password_confirmation\": \"pass\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/users/new",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "users",
+                                        "new"
+                                    ]
+                                },
+                                "description": "Create a new admin user."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Update Admin User",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "PATCH",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"username\": \"updatedadmin\",\n    \"email\": \"admin@test.com\",\n    \"name\": \"Admin Name\",\n    \"status\": \"active\"\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/users/edit/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "users",
+                                        "edit",
+                                        "1"
+                                    ]
+                                },
+                                "description": "Update an admin user's details."
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Gift Credits",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"credit_amount\": 100\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/gift_credits/1",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "gift_credits",
+                                        "1"
+                                    ]
+                                },
+                                "description": "Give free credits to a user.\n\n**Payload:**\n- `credit_amount` (required int)."
+                            },
+                            "response": []
+                        }
+                    ]
+                },
+                {
+                    "name": "Settings",
+                    "item": [
+                        {
+                            "name": "Get Dashboard Stats",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "GET",
+                                "header": [],
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/dash?start_date=2024-01-01&end_date=2024-12-31",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "dash"
+                                    ],
+                                    "query": [
+                                        {
+                                            "key": "start_date",
+                                            "value": "2024-01-01"
+                                        },
+                                        {
+                                            "key": "end_date",
+                                            "value": "2024-12-31"
+                                        }
+                                    ]
+                                },
+                                "description": "Get dashboard statistics.\n\n**Query Params:**\n- `start_date` (required Y-m-d)\n- `end_date` (required Y-m-d)"
+                            },
+                            "response": []
+                        },
+                        {
+                            "name": "Settings (Payment)",
+                            "request": {
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{admin_token}}",
+                                            "type": "string"
+                                        }
+                                    ]
+                                },
+                                "method": "POST",
+                                "header": [],
+                                "body": {
+                                    "mode": "raw",
+                                    "raw": "{\n    \"settings\": {\n        \"paypal\": { \"sandbox\": true, \"sandbox_client_id\": \"...\" },\n        \"paystack\": { \"sandbox\": true, \"sandbox_public_key\": \"...\" }\n    }\n}",
+                                    "options": {
+                                        "raw": {
+                                            "language": "json"
+                                        }
+                                    }
+                                },
+                                "url": {
+                                    "raw": "{{base_url}}/api/admin/settings/payment",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "admin",
+                                        "settings",
+                                        "payment"
+                                    ]
+                                },
+                                "description": "Get or Update Payment Settings.\n\n**Payload:**\n- `settings`: JSON object with keys like `paypal`, `paystack`."
+                            },
+                            "response": []
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Webhooks",
+            "item": [
+                {
+                    "name": "PayPal Webhook",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"event_type\": \"CHECKOUT.ORDER.APPROVED\",\n    \"resource\": { \"id\": \"ORDER-ID\" }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/paypal",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "paypal"
+                            ]
+                        },
+                        "description": "Simulate PayPal webhook event."
+                    },
+                    "response": []
+                },
+                {
+                    "name": "Paystack Webhook",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "x-paystack-signature",
+                                "value": "SIGNATURE",
+                                "type": "text"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"event\": \"charge.success\",\n    \"data\": { \"reference\": \"REF_123\" }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/api/webhooks/paystack",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "api",
+                                "webhooks",
+                                "paystack"
+                            ]
+                        },
+                        "description": "Simulate Paystack webhook event.\n\n**Headers:**\n- `x-paystack-signature`: Required HMAC signature."
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "https://api.mymaverick.ai",
+            "type": "string"
+        },
+        {
+            "key": "user_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "admin_token",
+            "value": "",
+            "type": "string"
+        },
+        {
+            "key": "device_token",
+            "value": "your_device_token_here",
+            "type": "string",
+            "description": "Required for single.session middleware"
+        }
+    ]
+}
